@@ -25,12 +25,43 @@ button{font:inherit;font-weight:800;border:0;border-radius:10px;padding:12px 18p
 .verdict p{margin:2px 0 0;opacity:.95}
 .v-red{background:var(--red)}.v-amber{background:var(--amber)}.v-green{background:var(--green)}
 .meter{height:8px;background:#ffffff55;border-radius:4px;margin-top:12px;overflow:hidden}
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d5c63">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>كاشف – افحص الرسالة قبل ما تصدقها</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f4;--ink:#12252e;--mute:#5b6e77;--card:#fff;--line:#cfd9de;--brand:#0d5c63;--red:#b3261e;--amber:#a65f00;--green:#1b6e3c}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;line-height:1.8;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:2.1rem;font-weight:800;margin:8px 0 4px;color:var(--brand)}
+.sub{color:var(--mute);margin:0 0 18px}
+textarea{width:100%;min-height:150px;padding:14px;border:2px solid var(--line);border-radius:10px;font:inherit;font-size:1.05rem;background:var(--card);color:var(--ink);resize:vertical}
+textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.row{display:flex;gap:10px;margin-top:10px}
+button{font:inherit;font-weight:800;border:0;border-radius:10px;padding:12px 18px;cursor:pointer}
+#go{background:var(--brand);color:#fff;flex:1;font-size:1.1rem}
+#clr{background:#dbe5e9;color:var(--ink)}
+#out{margin-top:22px}
+.verdict{border-radius:12px;padding:16px 18px;color:#fff}
+.verdict h2{margin:0;font-size:1.5rem}
+.verdict p{margin:2px 0 0;opacity:.95}
+.v-red{background:var(--red)}.v-amber{background:var(--amber)}.v-green{background:var(--green)}
+.meter{height:8px;background:#ffffff55;border-radius:4px;margin-top:12px;overflow:hidden}
 .meter i{display:block;height:100%;background:#fff;border-radius:4px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:12px}
 .box h3{margin:0 0 6px;font-size:1.05rem}
 .box ul{margin:0;padding-inline-start:20px}
 .box li{margin:4px 0}
 .share{background:var(--ink);color:#fff;width:100%;margin-top:12px}
+#inst{display:none;background:var(--brand);color:#fff;width:100%;margin-top:12px}
 .note{color:var(--mute);font-size:.92rem;margin-top:22px}
 .note a{color:var(--brand)}
 @media (prefers-reduced-motion:no-preference){.verdict{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
@@ -42,6 +73,7 @@ button{font:inherit;font-weight:800;border:0;border-radius:10px;padding:12px 18p
 <p class="sub">الزق الرسالة أو اللينك اللي جالك، وشوف فيها علامات نصب قبل ما تتصرف. الفحص بيتم على موبايلك وماحدش بيشوف اللي بتكتبه.</p>
 <textarea id="t" placeholder="الزق هنا رسالة الواتساب أو البوست أو اللينك…" aria-label="النص المراد فحصه"></textarea>
 <div class="row"><button id="go">افحص</button><button id="clr">مسح</button></div>
+<button id="inst" type="button">ثبّت كاشف على موبايلك</button>
 <div id="out" aria-live="polite"></div>
 <p class="note">الفحص بيدوّر على أنماط النصب الشائعة، ومش بديل للتأكد من مصدر رسمي. لو الرسالة بتطلب منك كود أو باسورد أو فلوس، اتصل بالجهة من رقمها الرسمي. وجرّب كمان <a href="https://github.com/shetosnet/Password-security-auditor" rel="noopener">مدقق قوة الباسورد</a>.</p>
 </main>
@@ -55,22 +87,29 @@ var TXT=[
 [/(خلال|في)\s*(24|١٢|12|ساعة|ساعتين|٢٤)\s*(ساعة)?|فورا|فوراً|حالا|الآن\s*فقط|آخر\s*فرصة|العرض\s*ينتهي/i,15,"بتضغط عليك تتصرف بسرعة من غير تفكير"],
 [/(ادفع|حوّل|حول|ابعت)\s*.{0,25}(رسوم|مصاريف|ضريبة|تأمين)|رسوم\s*(شحن|توصيل|استلام)\s*(الجائزة|الطرد)/i,35,"بتطلب فلوس مقدم (رسوم أو تأمين) عشان تستلم حاجة"],
 [/(وظيفة|فرصة\s*عمل).{0,30}(من\s*البيت|اون\s*لاين|أونلاين)|راتب\s*\d+.{0,20}(بدون|من\s*غير)\s*(خبرة|شهادة)/i,25,"عرض شغل من البيت براتب كبير من غير خبرة، وده شكل متكرر في النصب"],
-[/(شير|انشر|ابعت|وزّع|وزع)\s*.{0,20}(لـ?\s*\d+|للجميع|كل\s*(اصحابك|أصدقائك|جروباتك))|قبل\s*ما\s*(يمسحوه|يحذفوه)/i,20,"بيطلب منك تنشره لناس كتير بسرعة، وده من علامات الشائعات والسلاسل المضللة"],
+[/(شير|انشر|ابعت|وزّع|وزع)\s*.{0,20}(لـ?\s*\d+|للجميع|كل\s*(اصحابك|أصدقائك|جروباتك))|قبل\s*ما\s*(يمسحوه|يحذفوه)|لازم\s*توصل\s*(لكل|للجميع)/i,20,"بيطلب منك تنشره لناس كتير بسرعة، وده من علامات الشائعات والسلاسل المضللة"],
 [/(الإعلام|الحكومة|الدولة|الكل)\s*(بيخبي|بتخبي|مخبيين|يخفي|يخفون)|مش\s*(هيقولوا|هيعلنوا)\s*لك|(الحقيقة|الصدمة)\s*(اللي|التي)/i,20,"أسلوب (الحقيقة اللي بيخبوها عنك)، وده شائع في الأخبار المضللة"],
 [/(منحة|دعم|إعانة)\s*(حكومية|حكومي|من\s*الدولة|مالية)|تقدم\s*الآن\s*(على\s*)?(منحة|دعم)/i,25,"عرض منحة أو دعم ببيانات شخصية. اتأكد من الموقع الحكومي الرسمي"],
-[/(عاجل|خطير|صدمة|فضيحة|كارثة)\s*[!!]{1,}|[!!]{3,}/i,10,"عناوين صادمة وعلامات تعجب كتير بتحاول تستفزك تصدق وتنشر"]
+[/(عاجل|خطير|صدمة|فضيحة|كارثة)\s*[!!]{1,}|[!!]{3,}/i,10,"عناوين صادمة وعلامات تعجب كتير بتحاول تستفزك تصدق وتنشر"],
+[/(فوري|fawry).{0,60}(رسوم|فاتورة|استرداد|كود|تحديث|إيقاف|موقوف|مبلغ|مستحق)|(فاتورة|مبلغ)\s*(كهرباء|مياه|غاز|تليفون|إنترنت).{0,30}(متأخر|مستحق|هيتم\s*قطع|قطع)/i,35,"رسالة بتستخدم اسم فوري أو فاتورة مستحقة. فوري مش بتطلب كود أو بيانات على رسالة، ادفع من التطبيق الرسمي بس"],
+[/(البريد\s*المصري|بريد\s*مصر|egypt\s*post).{0,60}(طرد|شحنة|رسوم|عنوان|تسليم|تعذر|متوقف|مرتجع)|(طردك|شحنتك).{0,40}(متوقف|تعذر|معلق|رسوم|عنوان\s*(ناقص|غير\s*صحيح))/i,35,"رسالة طرد أو بريد بتطلب رسوم أو تحديث عنوان. ده نمط نصب منتشر باسم البريد المصري، وبيودي على موقع مقلد"],
+[/(فودافون|vodafone)\s*كاش.{0,60}(كود|رقم\s*سري|pin|استرداد|ربحت|تحويل|إيقاف|موقوف|تحديث|مبلغ)|(حولت|حوّلت|ابعت(ت)?)\s*(لك|لك\s*)?(مبلغ|فلوس).{0,30}(بالغلط|بالخطأ|غلط)|(رجّع|رجع|ارجع)\s*(لي|ليا)?\s*(المبلغ|الفلوس)/i,40,"نمط نصب محافظ الكاش: تحويل بالغلط وترجيع فلوس، أو طلب كود المحفظة. ماتبعتش فلوس ولا كود"],
+[/(انستا\s*باي|إنستا\s*باي|instapay|ipn).{0,60}(تحديث|إيقاف|موقوف|تفعيل|تجميد|كود|بيانات|رابط|ربحت|استرداد)|(تم\s*)?(تجميد|إيقاف)\s*(حسابك|محفظتك).{0,30}(بنكي|انستا|كاش)/i,40,"رسالة باسم انستاباي بتطلب تحديث بيانات أو تفعيل. انستاباي مش بتبعت روابط تحديث على رسالة"],
+[/(مندوب|ممثل)\s*(البنك|خدمة\s*العملاء|الشركة).{0,40}(كود|بيانات|رقم|الكارت)|(البنك|بنك)\s*(الأهلي|مصر|CIB|QNB|HSBC).{0,50}(تحديث|إيقاف|كود|تجميد|بيانات|موقوف)/i,35,"حد بيقول إنه من البنك وبيطلب بيانات أو كود. البنك مش بيطلب كده على رسالة أو تليفون"],
+[/(واتس\s*اب|whatsapp).{0,40}(هيتقفل|اشتراك|تجديد|تفعيل|اختراق)|(ادخل|اضغط|افتح)\s*(على\s*)?(الرابط|اللينك)\s*.{0,30}(لتفعيل|لاستلام|لتحديث|للمطالبة|لتأكيد)/i,25,"بيطلب منك تدوس على رابط لتفعيل أو استلام أو تحديث"],
+[/(اربح|ربحت|مكسب).{0,25}(كاش|فودافون|اتصالات|جنيه|دولار).{0,25}(بسرعة|دلوقتي|يوميا|يومياً|من\s*البيت)|(تيليجرام|telegram|واتساب).{0,30}(مهمة|مهام|تقييم|لايك|اعجاب).{0,30}(مقابل|ربح|جنيه|دولار|عمولة)|(مهام|مهمة)?\s*(لايك|تقييم|إعجاب).{0,40}(مقابل|ربح|عمولة).{0,20}(جنيه|دولار|يوميا|يومياً)/i,35,"مهام لايك أو تقييم بمقابل فلوس. نمط نصب معروف بيبدأ بمبلغ صغير وبعدين يطلب منك تدفع"]
 ];
 var SHORT=["bit.ly","tinyurl.com","t.co","cutt.ly","rb.gy","is.gd","shorturl.at","goo.gl","ow.ly","t.ly"];
 var BADTLD=["xyz","top","click","link","site","online","live","cc","tk","ml","ga","cf","gq","shop","icu","buzz"];
-var BRANDS={vodafone:["vodafone.com","vodafone.com.eg"],orange:["orange.eg"],etisalat:["etisalat.eg","eand.com"],instapay:["instapay.eg","ipn.eg"],fawry:["fawry.com"],banquemisr:["banquemisr.com"],cibeg:["cibeg.com"],paypal:["paypal.com"],facebook:["facebook.com","fb.com"],whatsapp:["whatsapp.com","wa.me"],binance:["binance.com"],amazon:["amazon.com","amazon.eg"],jumia:["jumia.com.eg"],google:["google.com"],netflix:["netflix.com"]};
-var URLRE=/(?:https?:\/\/|www\.)[^\s]+|\b(?:[a-z0-9-]+\.)+(?:com|net|org|info|xyz|top|click|link|site|online|shop|live|cc|tk|ml|ga|cf|gq|ru|me|co|io|ly|gl|app|eg|icu|buzz)\b[^\s]*/gi;
+var BRANDS={vodafone:["vodafone.com","vodafone.com.eg"],orange:["orange.eg"],etisalat:["etisalat.eg","eand.com"],instapay:["instapay.eg","ipn.eg"],fawry:["fawry.com"],banquemisr:["banquemisr.com"],cibeg:["cibeg.com"],paypal:["paypal.com"],facebook:["facebook.com","fb.com"],whatsapp:["whatsapp.com","wa.me"],binance:["binance.com"],amazon:["amazon.com","amazon.eg"],jumia:["jumia.com.eg"],google:["google.com"],netflix:["netflix.com"],egyptpost:["egyptpost.gov.eg","egyptpost.org"],careem:["careem.com"],nbe:["nbe.com.eg"],vcash:["vodafone.com.eg"],fawrypay:["fawrypay.com"],qnb:["qnb.com","qnbalahli.com"],cairobank:["banquemisr.com"],ipn:["ipn.eg","instapay.eg"],telegram:["telegram.org","t.me"],tiktok:["tiktok.com"]};
+var URLRE=/(?:https?:\/\/|www\.)[^\s]+|\b(?:[a-z0-9-]+\.)+(?:com|net|org|info|xyz|top|click|link|site|online|shop|live|cc|tk|ml|ga|cf|gq|ru|me|co|io|ly|gl|app|eg|icu|buzz|vip|cyou|rest|sbs|work|cfd)\b[^\s]*/gi;
 function host(u){try{return new URL(/^https?:/i.test(u)?u:"http://"+u).hostname.toLowerCase()}catch(e){return ""}}
 function official(h,d){return h===d||h.slice(-(d.length+1))==="."+d}
 function scanLinks(text){
  var res=[],seen={},m=text.match(URLRE)||[];
  m.forEach(function(raw){
   var h=host(raw);if(!h||seen[h])return;seen[h]=1;
-  var s=0,why=[];
+  var s=0,why=[],hn=h.replace(/[-.]/g,"");
   if(SHORT.indexOf(h)>-1){s+=20;why.push("لينك مختصر مخبي الوجهة الحقيقية")}
   if(/^\d+\.\d+\.\d+\.\d+$/.test(h)){s+=30;why.push("اللينك عنوان أرقام بدل اسم موقع")}
   if(h.indexOf("xn--")>-1){s+=30;why.push("اسم موقع بحروف مموهة بتشبه موقع تاني")}
@@ -80,7 +119,7 @@ function scanLinks(text){
   if((h.match(/-/g)||[]).length>=3){s+=10;why.push("اسم الموقع فيه شرطات كتير")}
   if(/^http:\/\//i.test(raw)){s+=5;why.push("الموقع من غير تشفير (http)")}
   Object.keys(BRANDS).forEach(function(b){
-   if(h.indexOf(b)>-1&&!BRANDS[b].some(function(d){return official(h,d)})){s+=40;why.push("الاسم بيشبه "+b+" بس مش الموقع الرسمي")}
+   if(hn.indexOf(b)>-1&&!BRANDS[b].some(function(d){return official(h,d)})){s+=40;why.push("الاسم بيشبه "+b+" بس مش الموقع الرسمي")}
   });
   res.push({host:h,score:s,why:why});
  });
@@ -91,9 +130,12 @@ function analyze(text){
  TXT.forEach(function(r){if(r[0].test(text)){score+=r[1];reasons.push(r[2])}});
  var links=scanLinks(text);
  links.forEach(function(l){score+=l.score;l.why.forEach(function(w){reasons.push("اللينك "+l.host+": "+w)})});
+ if(!links.length&&/لا\s*(تشارك|تعط|تخبر)\w*\s*(ه|ها)?\s*(مع\s*)?(أحد|حد|اي\s*حد|أي\s*شخص)/.test(text))score-=30;
+ if(score<0)score=0;
  if(score>100)score=100;
  return {score:score,reasons:reasons,links:links};
 }
+if(typeof window!=="undefined")window.KASHEF={analyze:analyze};
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function render(r){
  var o=document.getElementById("out");o.textContent="";
@@ -125,7 +167,16 @@ document.getElementById("go").onclick=function(){
  if(!t){document.getElementById("out").textContent="الزق رسالة أو لينك الأول.";return}
  render(analyze(t));
 };
-document.getElementById("clr").onclick=function(){document.getElementById("t").value="";document.getElementById("out").textContent=""};
+document.getElementById("clr").onclick=function(){document.getElementById("t").value="";document.getElementById("out").textContent="";if(history.replaceState)history.replaceState(null,"",location.pathname)};
+try{
+ var q=new URLSearchParams(location.search),sh=[q.get("title"),q.get("text"),q.get("url")].filter(Boolean).join("\n").trim();
+ if(sh){document.getElementById("t").value=sh;render(analyze(sh))}
+}catch(e){}
+var dp=null,ib=document.getElementById("inst");
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;ib.style.display="block"});
+ib.onclick=function(){if(dp){dp.prompt();dp=null;ib.style.display="none"}};
+window.addEventListener("appinstalled",function(){ib.style.display="none"});
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 })();
 </script>
 </body>
